@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SE Past Exams Compiled — 84 MCQs + 3 Essays (In-Syllabus Only)</title>
+<style>
+  :root {
+    --navy: #0f2a47; --coral: #d9482b; --blue: #2d6a9f; --blue-bg: #e7f0f8;
+    --teal: #2c7a68; --teal-bg: #e4f3ee; --amber: #b9790c; --amber-bg: #fcf1d8;
+    --cream: #f7f4ec; --ink: #1d2b3c; --muted: #5d6b7a; --border: #d5e3ef; --bg: #f1f5f9;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: 'Segoe UI', Tahoma, Arial, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; }
+  .ar { direction: rtl; text-align: right; }
+  header {
+    background: linear-gradient(135deg, var(--navy) 0%, #173d66 100%);
+    color: #fff; padding: 18px 24px 14px; border-bottom: 4px solid var(--coral);
+    position: sticky; top: 0; z-index: 30; box-shadow: 0 4px 14px rgba(15,42,71,0.18);
+  }
+  .hdr-inner { max-width: 1100px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+  .brand h1 { margin: 0; font-size: 19.5px; }
+  .brand h1 span { color: #ff8a6b; }
+  .brand p { margin: 2px 0 0; font-size: 12.2px; color: #b9d4ee; }
+  .top-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+  .tab-btn {
+    border: 1.5px solid rgba(255,255,255,0.28); background: rgba(255,255,255,0.08);
+    color: #fff; padding: 7px 14px; border-radius: 8px; cursor: pointer; font-weight: 700; font-size: 12.8px;
+  }
+  .tab-btn.active { background: var(--coral); border-color: var(--coral); }
+  main { max-width: 1100px; margin: 16px auto 50px; padding: 0 16px; }
+  .toolbar {
+    background: #fff; border: 1px solid var(--border); border-radius: 12px;
+    padding: 12px 15px; margin-bottom: 14px; display: flex; flex-wrap: wrap;
+    justify-content: space-between; align-items: center; gap: 10px; box-shadow: 0 2px 6px rgba(15,42,71,0.04);
+  }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .chip {
+    border: 1px solid var(--border); background: #f8fafc; color: var(--ink);
+    padding: 5px 11px; border-radius: 20px; font-size: 12px; font-weight: 600; cursor: pointer;
+  }
+  .chip.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .chip.coral-active { background: var(--coral); color: #fff; border-color: var(--coral); }
+  .stats { display: flex; gap: 8px; flex-wrap: wrap; font-size: 12.2px; font-weight: 700; }
+  .stat-pill { padding: 4px 10px; border-radius: 6px; background: var(--blue-bg); color: var(--navy); }
+  .stat-pill.ok { background: var(--teal-bg); color: var(--teal); }
+  .stat-pill.bad { background: #fbe6e0; color: var(--coral); }
+  .progress-wrap { height: 7px; background: #e2e8f0; border-radius: 99px; overflow: hidden; margin-bottom: 14px; }
+  .progress-bar { height: 100%; width: 0%; background: linear-gradient(90deg, var(--blue), var(--teal)); transition: width 0.25s; }
+  .sec-divider {
+    background: var(--navy); color: #fff; padding: 9px 14px; border-radius: 9px;
+    margin: 20px 0 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+  }
+  .sec-divider .s-title { font-weight: 700; font-size: 14px; }
+  .sec-divider .s-badge { background: var(--coral); padding: 2px 9px; border-radius: 5px; font-size: 11px; font-weight: 700; }
+  .q-card {
+    background: #fff; border: 1px solid var(--border); border-radius: 12px;
+    padding: 15px 17px; margin-bottom: 12px; box-shadow: 0 2px 5px rgba(15,42,71,0.04);
+  }
+  .q-meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+  .q-badge { background: var(--blue-bg); color: var(--navy); font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 5px; border: 1px solid var(--border); }
+  .flag-btn { border: 1px solid var(--border); background: #fff; color: var(--muted); padding: 2px 9px; border-radius: 6px; font-size: 11.5px; font-weight: 600; cursor: pointer; }
+  .flag-btn.flagged { background: var(--amber-bg); color: var(--amber); border-color: var(--amber); }
+  .q-text { font-size: 14.8px; font-weight: 700; color: var(--navy); margin: 4px 0 8px; }
+  .opts { display: grid; gap: 7px; }
+  .opt-btn {
+    text-align: left; background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 8px;
+    padding: 9px 12px; font-size: 13.5px; color: var(--ink); cursor: pointer;
+    display: flex; align-items: flex-start; gap: 10px;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: var(--blue); background: #f0f7ff; }
+  .opt-key { min-width: 23px; height: 23px; border-radius: 6px; background: #e2e8f0; color: var(--navy); font-weight: 700; font-size: 11.8px; display: inline-flex; align-items: center; justify-content: center; }
+  .opt-btn.selected { border-color: var(--blue); background: var(--blue-bg); }
+  .opt-btn.selected .opt-key { background: var(--blue); color: #fff; }
+  .opt-btn.correct { border-color: var(--teal); background: var(--teal-bg); }
+  .opt-btn.correct .opt-key { background: var(--teal); color: #fff; }
+  .opt-btn.wrong { border-color: var(--coral); background: #fbe6e0; }
+  .opt-btn.wrong .opt-key { background: var(--coral); color: #fff; }
+  .exp-box { margin-top: 9px; padding: 9px 12px; border-radius: 8px; background: var(--cream); border-right: 4px solid var(--teal); font-size: 12.8px; display: none; }
+  .exp-box.show { display: block; }
+  .exp-box.wrong-exp { border-right-color: var(--coral); }
+  .search-inp { padding: 6px 11px; border: 1px solid var(--border); border-radius: 8px; font-size: 12.8px; min-width: 195px; }
+  .primary-btn { background: var(--coral); color: #fff; border: none; padding: 11px 22px; border-radius: 8px; font-weight: 700; font-size: 14px; cursor: pointer; }
+  .ans-toggle { margin-top: 10px; background: var(--blue-bg); color: var(--navy); border: 1px solid var(--blue); padding: 6px 14px; border-radius: 7px; font-weight: 700; font-size: 12.6px; cursor: pointer; }
+  .ans-toggle:hover { background: var(--blue); color: #fff; }
+  .essay-ans { display: none; margin-top: 10px; padding: 12px 15px; border-radius: 8px; background: #f9fbfd; border: 1px solid var(--border); border-left: 4px solid var(--blue); font-size: 13.3px; }
+  .essay-ans.open { display: block; }
+  .ans-tbl { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 12.8px; }
+  .ans-tbl th { background: var(--navy); color: #fff; padding: 6px 9px; text-align: left; }
+  .ans-tbl td { border: 1px solid #d5e3ef; padding: 6px 9px; background: #fff; vertical-align: top; }
+  .svg-box { margin: 8px 0 12px; padding: 10px; background: #f4f8fc; border: 1.5px solid var(--navy); border-radius: 8px; direction: ltr; }
+  .svg-box svg { width: 100%; max-width: 660px; height: auto; display: block; margin: 0 auto; }
+  .score-banner { background: var(--navy); color: #fff; border-radius: 12px; padding: 16px 20px; margin-bottom: 16px; display: none; }
+  .score-banner.show { display: block; }
+  .hidden { display: none !important; }
+  .info-strip { background: var(--amber-bg); border: 1px solid var(--amber); border-radius: 10px; padding: 9px 14px; margin-bottom: 13px; font-size: 12.8px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="hdr-inner">
+    <div class="brand">
+      <h1>Software Engineering <span>Compiled Past Exams</span></h1>
+      <p>84 In-Syllabus MCQs + 3 Official Essay &amp; Case Study Questions (Filtered from All 8 Past Exams · Lec 1, 2 &amp; 5 Only)</p>
+    </div>
+    <div class="top-tabs">
+      <button class="tab-btn active" id="tab-mcq" onclick="switchView('mcq')">84 Past-Exam MCQs</button>
+      <button class="tab-btn" id="tab-essay" onclick="switchView('essay')">Past-Exam Essays &amp; Case Study (3)</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="view-mcq">
+    <div class="info-strip ar">
+      <strong>امتحان مجمّع من كل امتحانات السنوات السابقة (بعد حذف كل الأسئلة اللي بره منهجكم):</strong> مقسّم لـ <strong>6 أجزاء</strong> حسب مصدر كل امتحان. اختار <em>All (84)</em> عشان تحل الامتحان المجمّع كله، أو اختار أي امتحان لوحده من الفلاتر!
+    </div>
+
+    <div class="score-banner" id="score-banner"></div>
+
+    <div class="toolbar">
+      <div class="chips" id="sec-filters">
+        <button class="chip active" onclick="setSec('all', this)">All (84)</button>
+        <button class="chip" onclick="setSec('final25', this)">Final 25-26 (16)</button><button class="chip" onclick="setSec('mid26', this)">Mid 26-27 (20)</button><button class="chip" onclick="setSec('mid25', this)">Mid 25-26 (17)</button><button class="chip" onclick="setSec('n12', this)">Exams 1&2 (14)</button><button class="chip" onclick="setSec('n4', this)">Exam 4 (10)</button><button class="chip" onclick="setSec('n5', this)">Exam 5 (7)</button>
+        <button class="chip" onclick="setSec('wrong', this)">Retry Wrong</button>
+        <button class="chip" onclick="setSec('flagged', this)">Flagged</button>
+      </div>
+      <div class="chips">
+        <button class="chip coral-active" id="mode-practice" onclick="setMode('practice')">Practice Mode</button>
+        <button class="chip" id="mode-exam" onclick="setMode('exam')">Exam Mode</button>
+        <button class="chip" onclick="resetAll()">Reset</button>
+      </div>
+    </div>
+
+    <div class="toolbar" style="padding:9px 15px;">
+      <div class="stats">
+        <span class="stat-pill" id="st-ans">Answered: 0 / 84</span>
+        <span class="stat-pill ok" id="st-ok">Correct: 0</span>
+        <span class="stat-pill bad" id="st-bad">Wrong: 0</span>
+      </div>
+      <input type="text" class="search-inp" id="mcq-search" placeholder="Search questions..." oninput="renderMcqs()">
+    </div>
+
+    <div class="progress-wrap"><div class="progress-bar" id="prog-bar"></div></div>
+    <div id="mcq-container"></div>
+
+    <div id="exam-submit-wrap" class="hidden" style="text-align:center;margin:20px 0;">
+      <button class="primary-btn" onclick="gradeExam()">Submit Compiled Exam &amp; View Breakdown</button>
+    </div>
+  </section>
+
+  <section id="view-essay" class="hidden">
+    <div class="info-strip ar">
+      <strong>الأسئلة المقالية والحالة العملية المقررة عليكم من الامتحانات السابقة:</strong> سؤالا د. شريف مصطفى من <em>Final 2025-2026</em> (15 درجة) + الحالة العملية <em>Courseware Management System</em> من امتحان 5 (الأجزاء A, B, D فقط الخاصة بالـ Use Case والـ Activity Diagram مع حلول SVG كاملة).
+    </div>
+    <div id="essay-container"></div>
+  </section>
+</main>
+
+<script>
+const SECTIONS = [{"id":"final25","label":"Final 2025-2026 (د. شريف)","short":"Final 25-26","badge":"CS391 • Official Final","count":16},{"id":"mid26","label":"Midterm 2026-2027 (6 & 7)","short":"Mid 26-27","badge":"CS391 • Your Midterm","count":20},{"id":"mid25","label":"Midterm 2025-2026 (3)","short":"Mid 25-26","badge":"CS391 • Last Year Mid","count":17},{"id":"n12","label":"Exams 1 & 2 (N) 24-25","short":"Exams 1&2","badge":"National Univ • Filtered","count":14},{"id":"n4","label":"Exam 4 (N) 25-26","short":"Exam 4","badge":"National Univ • Filtered","count":10},{"id":"n5","label":"Exam 5 Final (N) 25-26","short":"Exam 5","badge":"National Univ • Filtered","count":7}];
+const MCQS = [{"sec":"final25","src":"Final 2025-2026 • Q1","q":"Which of the following is a reason why Software Engineering is required?","opts":["To manage large software","For better scalability","Cost management","All the above"],"ans":3,"expAr":"كلها من الأسباب الخمسة للحاجة لهندسة البرمجيات في المحاضرة الأولى (إدارة البرمجيات الكبيرة، القابلية للتوسع، إدارة التكلفة، الطبيعة الديناميكية، إدارة الجودة)."},{"sec":"final25","src":"Final 2025-2026 • Q3","q":"Software reliability is defined as:","opts":["The speed of the software","The number of lines of code","The ease of use for the customer","The probability the software executes for a period without failure"],"ans":3,"expAr":"الموثوقية (Reliability) هي احتمالية أن يعمل البرنامج لفترة زمنية معينة بدون فشل."},{"sec":"final25","src":"Final 2025-2026 • Q4","q":"Which is a characteristic of a good software engineer?","opts":["Ability to work in a team","Good communication skills","Discipline","All of the above"],"ans":3,"expAr":"العمل الجماعي ومهارات التواصل والانضباط كلها من صفات مهندس البرمجيات الجيد (المحاضرة 1)."},{"sec":"final25","src":"Final 2025-2026 • Q5","q":"Which phase of the software process defines \"HOW\" the system will be built?","opts":["Requirements phase","Specification phase","Design phase","Implementation phase"],"ans":2,"expAr":"مرحلة Specification تجيب على What؟، أما مرحلة Design فتجيب على How؟ (كيف سيُبنى النظام)."},{"sec":"final25","src":"Final 2025-2026 • Q7","q":"What is the deliverable of the Requirements Phase?","opts":["Source code","Test cases","Requirements document","User manual"],"ans":2,"expAr":"المخرج (Deliverable) لمرحلة المتطلبات هو Requirements document."},{"sec":"final25","src":"Final 2025-2026 • Q10","q":"What is \"Regression Testing\"?","opts":["Testing only the new features","Testing against previous test cases to ensure functionality is not compromised","Testing the software until it fails","Testing performed by the client"],"ans":1,"expAr":"اختبار الانحدار (Regression Testing) يعيد تشغيل حالات الاختبار السابقة بعد أي تعديل للتأكد إن باقي الوظائف لم تتأثر."},{"sec":"final25","src":"Final 2025-2026 • Q11","q":"\"Robustness\" is the degree to which a system can function correctly in the presence of:","opts":["Valid inputs","Invalid inputs or stressful environmental conditions","Professional developers","High-speed internet"],"ans":1,"expAr":"المتانة (Robustness) تعني قدرة النظام على العمل بشكل سليم في وجود مدخلات غير صالحة أو ظروف ضغط."},{"sec":"final25","src":"Final 2025-2026 • Q12","q":"The \"Alpha version\" of software is typically tested by:","opts":["The general public","Selected possible future users on-site","The original developers only","Competitors"],"ans":1,"expAr":"نسخة Alpha تُسلَّم لمجموعة مختارة من المستخدمين المستقبليين لاختبارها في الموقع (on-site)، والنسخة المصححة منها تُسمى Beta."},{"sec":"final25","src":"Final 2025-2026 • Q15","q":"What is a \"Fault\" in software terms?","opts":["A manifestation of an error in software (defect or bug)","A human action producing an incorrect result","A deviation from expected service","A physical hardware break"],"ans":0,"expAr":"Fault (Defect / Bug) هو ظهور الخطأ البشري داخل البرنامج/الكود نفسه."},{"sec":"final25","src":"Final 2025-2026 • Q16","q":"What is an \"Error\" in software development?","opts":["A human action that produces an incorrect result","A manifestation of a bug","A system crash","A missed deadline"],"ans":0,"expAr":"Error (Mistake) هو فعل بشري ينتج عنه نتيجة خاطئة، ويؤدي إلى Fault ثم Failure."},{"sec":"final25","src":"Final 2025-2026 • Q17","q":"\"Effectiveness\" in software engineering means:","opts":["Doing things fast","Getting the desired results/doing the right thing","Writing the most code","Minimizing memory usage"],"ans":1,"expAr":"الفعالية (Effectiveness) تعني الوصول للنتائج المطلوبة / فعل الشيء الصحيح."},{"sec":"final25","src":"Final 2025-2026 • Q18","q":"High-level design focuses on:","opts":["Individual lines of code","Graphical representation and module interfaces","Hardware manufacturing","Final user manuals"],"ans":1,"expAr":"التصميم عالي المستوى (High-level / Architectural Design) يركز على الشكل الهيكلي للنظام وواجهات الوحدات (module interfaces)."},{"sec":"final25","src":"Final 2025-2026 • Q19","q":"Rapid Prototyping is primarily used in which phase?","opts":["Implementation","Requirements","Retirement","Maintenance"],"ans":1,"expAr":"يُستخدم Rapid Prototyping في مرحلة Requirements للتحقق من المتطلبات مع العميل."},{"sec":"final25","src":"Final 2025-2026 • Q20","q":"Which testing is performed by the client to determine whether to accept the software?","opts":["Unit testing","Integration testing","Acceptance testing","Regression testing"],"ans":2,"expAr":"اختبار القبول (Acceptance Testing) يقوم به العميل ليقرر قبول أو رفض البرنامج المُسلَّم."},{"sec":"final25","src":"Final 2025-2026 • Q22","q":"What happens in the \"Retirement\" phase?","opts":["The developers go on vacation","The software is sold to another company","The software is rewritten or stopped because it is un-maintainable","New features are added"],"ans":2,"expAr":"في مرحلة التقاعد (Retirement) يصبح البرنامج غير قابل للصيانة فيكون أرخص إعادة كتابته من الصفر أو إيقافه."},{"sec":"final25","src":"Final 2025-2026 • Q28","q":"Which phase of the software process involves understanding user needs?","opts":["Design Phase","Integration Phase","Maintenance Phase","Requirements Analysis Phase"],"ans":3,"expAr":"فهم احتياجات العميل والمستخدم يتم في مرحلة Requirements Analysis."},{"sec":"mid26","src":"Midterm 26-27 • Q1","q":"Software Engineering is:","opts":["Writing code only","Systematic, disciplined approach to development, operation & maintenance of software","Testing only","Hardware design"],"ans":1,"expAr":"هندسة البرمجيات منهج منظم ومنضبط لتطوير وتشغيل وصيانة البرمجيات."},{"sec":"mid26","src":"Midterm 26-27 • Q2","q":"SDLC stands for:","opts":["Software Development Life Cycle","System Design Life Cycle","Software Design Logic Cycle","System Development Logic Cycle"],"ans":0,"expAr":"SDLC = Software Development Life Cycle (دورة حياة تطوير البرمجيات)."},{"sec":"mid26","src":"Midterm 26-27 • Q3","q":"The main goal of Software Engineering is:","opts":["To produce high-quality software on time and within budget","To write more code","To increase bugs","To avoid testing"],"ans":0,"expAr":"الهدف الأساسي إنتاج برمجيات عالية الجودة في الوقت المحدد وضمن الميزانية."},{"sec":"mid26","src":"Midterm 26-27 • Q4","q":"Project Management includes:","opts":["Designing only","Testing only","Coding only","Planning, Scheduling, Monitoring"],"ans":3,"expAr":"إدارة المشاريع تشمل التخطيط والجدولة والمتابعة (Planning, Scheduling, Monitoring)."},{"sec":"mid26","src":"Midterm 26-27 • Q5","q":"Which is a risk?","opts":["Clear requirement","Good team","Requirement change","Enough budget"],"ans":2,"expAr":"تغيّر المتطلبات (Requirement change) يُعد من أبرز مخاطر مشاريع البرمجيات."},{"sec":"mid26","src":"Midterm 26-27 • Q6","q":"Use Case describes:","opts":["Database design","Interaction between actor and system","Code structure","Hardware"],"ans":1,"expAr":"حالة الاستخدام (Use Case) تصف التفاعل بين الـ Actor والنظام."},{"sec":"mid26","src":"Midterm 26-27 • Q7","q":"Actor in Use Case is:","opts":["External entity interacting with system","Internal class","Database table","Code function"],"ans":0,"expAr":"الـ Actor هو أي كيان خارجي (شخص أو نظام خارجي) يتفاعل مع النظام."},{"sec":"mid26","src":"Midterm 26-27 • Q8","q":"Which testing checks whole system?","opts":["Unit testing","System testing","Integration testing","Acceptance testing"],"ans":1,"expAr":"اختبار النظام ككل يُعرف بـ System testing (أو Product testing)."},{"sec":"mid26","src":"Midterm 26-27 • Q9","q":"Acceptance testing is done by:","opts":["Customer / User","Developer","Tester only","Manager"],"ans":0,"expAr":"اختبار القبول (Acceptance testing) يقوم به العميل/المستخدم."},{"sec":"mid26","src":"Midterm 26-27 • Q10","q":"Re-engineering means:","opts":["Rebuilding system with better structure without changing function","Building from scratch","Adding bugs","Deleting system"],"ans":0,"expAr":"إعادة الهندسة (Re-engineering) تعني إعادة بناء النظام ببنية أفضل دون تغيير وظيفته."},{"sec":"mid26","src":"Midterm 26-27 • Q11","q":"Debugging is:","opts":["Designing","Writing code","Testing","Finding and fixing cause of failure"],"ans":3,"expAr":"الـ Debugging هو إيجاد وإصلاح سبب الفشل/الخطأ في الكود."},{"sec":"mid26","src":"Midterm 26-27 • Q12","q":"Use Case Diagram shows:","opts":["What system does from user's point of view","How code works","Database structure","Internal logic"],"ans":0,"expAr":"يوضّح ما يفعله النظام من وجهة نظر المستخدم (WHAT وليس HOW)."},{"sec":"mid26","src":"Midterm 26-27 • Q13","q":"In Use Case Diagram, Actor is represented by:","opts":["Diamond","Oval","Rectangle","Stick figure"],"ans":3,"expAr":"الـ Actor يُرسم بشكل إنسان بسيط (Stick figure)."},{"sec":"mid26","src":"Midterm 26-27 • Q14","q":"In Use Case Diagram, Use Case is represented by:","opts":["Oval / Ellipse with name inside","Rectangle","Stick figure","Diamond"],"ans":0,"expAr":"الـ Use Case تُرسم كشكل بيضاوي (Oval / Ellipse)."},{"sec":"mid26","src":"Midterm 26-27 • Q15","q":"System Boundary in Use Case Diagram is represented by:","opts":["Circle","Diamond","Rectangle","Oval"],"ans":2,"expAr":"حدود النظام (System Boundary) تُرسم كمستطيل متصل يضم الـ Use Cases داخله."},{"sec":"mid26","src":"Midterm 26-27 • Q16","q":"Actor can be:","opts":["Person, another system, device, or external organization","Only developer","Only database","Only internal class"],"ans":0,"expAr":"الـ Actor يمكن أن يكون شخصاً أو نظاماً خارجياً أو جهازاً أو مؤسسة خارجية."},{"sec":"mid26","src":"Midterm 26-27 • Q17","q":"In ATM system, which is a Use Case?","opts":["Withdraw Cash","Customer","Bank","ATM Machine"],"ans":0,"expAr":"Withdraw Cash هي الوظيفة (فعل + اسم = Use Case)، بينما Customer هو Actor."},{"sec":"mid26","src":"Midterm 26-27 • Q18","q":"Relationship between Actor and Use Case is:","opts":["Generalization","Association (solid line)","Extend","Include"],"ans":1,"expAr":"العلاقة بين الـ Actor والـ Use Case هي خط متصل (Association)."},{"sec":"mid26","src":"Midterm 26-27 • Q19","q":"Which is NOT part of Use Case Diagram?","opts":["Class","Actor","Use Case","System Boundary"],"ans":0,"expAr":"الـ Class جزء من Class Diagram وليس Use Case Diagram."},{"sec":"mid26","src":"Midterm 26-27 • Q20","q":"Activity Diagram shows:","opts":["Code structure","Database tables","Flow of activities / workflow / business process step by step","What user can do only"],"ans":2,"expAr":"الـ Activity Diagram يوضّح تدفق الأنشطة والـ Workflow والعملية التجارية خطوة بخطوة."},{"sec":"mid25","src":"Midterm 25-26 (Exam 3) • Q1","q":"Which of the following describes \"Documentation\" in Software Engineering?","opts":["Information on marketing strategies","Recordings of meetings","Detailed descriptions of software operation and use","Data logs from database transactions"],"ans":2,"expAr":"الوثائق (Documents) في المنتج البرمجي تصف تشغيل واستخدام البرامج (operation and use)."},{"sec":"mid25","src":"Midterm 25-26 (Exam 3) • Q2","q":"What is a common issue in Software Maintenance?","opts":["Lack of updated documentation","Frequent user feedback","Clear documentation","Clear project timelines"],"ans":0,"expAr":"المشكلة الشائعة في الصيانة هي عدم تحديث التوثيق أو غيابه (not updated / lack of documentation)."},{"sec":"mid25","src":"Midterm 25-26 (Exam 3) • Q4","q":"Which phase of the Software Process involves understanding user needs?","opts":["Maintenance Phase","Integration Phase","Design Phase","Requirements Analysis Phase"],"ans":3,"expAr":"مرحلة تحليل المتطلبات (Requirements Analysis) هي المرحلة التي نفهم فيها احتياجات العميل."},{"sec":"mid25","src":"Midterm 25-26 (Exam 3) • Q5","q":"What phase follows the Design Phase in the Software Process?","opts":["Testing Phase","Requirements Phase","Specification Phase","Implementation Phase"],"ans":3,"expAr":"ترتيب المراحل: Requirements → Specification → Design → Implementation."},{"sec":"mid25","src":"Midterm 25-26 (Exam 3) • Q6","q":"What is a primary focus of the Design Phase?","opts":["Writing code","Testing software output","Structuring the software system","Gathering user requirements"],"ans":2,"expAr":"التركيز الأساسي لمرحلة التصميم هو هيكلة النظام البرمجي (High-level & Detailed Design)."},{"sec":"mid25","src":"Midterm 25-26 (Exam 3) • Q8","q":"Which phase is critical for reducing the overall cost of software development?","opts":["Specification","Design","Requirements Analysis","Maintenance"],"ans":2,"expAr":"مرحلة Requirements Analysis هي الأهم؛ تصحيح الخطأ فيها أرخص بحوالي 20 مرة من تصحيحه في الصيانة."},{"sec":"mid25","src":"Midterm 25-26 (Exam 3) • Q9","q":"What is the role of a Software Engineer?","opts":["To oversee financial budgets","To design systems hardware","To analyze user requirements and refine code","To market the software product"],"ans":2,"expAr":"من مهام مهندس البرمجيات الأساسية: تحليل متطلبات المستخدم واختبار وتنقيح الكود."},{"sec":"mid25","src":"Midterm 25-26 (Exam 3) • Q10","q":"In which phase are program requirements documented?","opts":["Design","Requirements Analysis","Implementation","Integration"],"ans":1,"expAr":"يتم توثيق متطلبات البرنامج في Requirements document بنهاية مرحلة Requirements Analysis."},{"sec":"mid25","src":"Midterm 25-26 (Exam 3) • Q12","q":"What is a primary characteristic of a good Software Engineer?","opts":["High levels of discipline","Lack of technical knowledge","Ability to work alone","Good marketing skills"],"ans":0,"expAr":"الانضباط (Discipline) من الصفات الأساسية لمهندس البرمجيات الجيد."},{"sec":"mid25","src":"Midterm 25-26 (Exam 3) • Q13","q":"What is meant by \"Dynamic Nature\" in software?","opts":["Software must adapt to changing requirements","Software is static and fixed","The software remains unchanged","Software errors are avoided"],"ans":0,"expAr":"الطبيعة الديناميكية تعني أن البرمجيات تتطور وتتغير باستمرار لتواكب تغير بيئة ومتطلبات العميل."},{"sec":"mid25","src":"Midterm 25-26 (Exam 3) • Q14","q":"What is the goal of Maintenance in Software Engineering?","opts":["To improve existing software and fix defects","To create documentation","To conduct market research","To write new code"],"ans":0,"expAr":"الصيانة تشمل أي تعديل بعد القبول: إصلاح العيوب وتحسين وتطوير البرنامج القائم."},{"sec":"mid25","src":"Midterm 25-26 (Exam 3) • Q15","q":"In which phase do you create detailed specifications of the product?","opts":["Specification Phase","Integration Phase","Implementation Phase","Design Phase"],"ans":0,"expAr":"تُنشأ وثيقة المواصفات التفصيلية (Specifications document) في مرحلة Specification Phase."},{"sec":"mid25","src":"Midterm 25-26 (Exam 3) • Q16","q":"What type of documentation is crucial after the Integration Testing phase?","opts":["Financial documentation","Sales forecasts","User manuals","Marketing plans"],"ans":2,"expAr":"في مرحلة Integration يتم إنتاج أدلة المستخدم والمشغّل وقاعدة البيانات (User manual, operator manual, database manual)."},{"sec":"mid25","src":"Midterm 25-26 (Exam 3) • Q17","q":"Which statement is true regarding Software Engineering?","opts":["It only deals with the development of new software","It doesn't require technical knowledge","It's unrelated to quality management","It involves systematic application of engineering principles"],"ans":3,"expAr":"هندسة البرمجيات تعتمد على التطبيق المنظم للمبادئ العلمية والهندسية."},{"sec":"mid25","src":"Midterm 25-26 (Exam 3) • Q18","q":"What is the main goal of Requirements Gathering?","opts":["To deliver coding solutions","To establish a budget","To assess market competition","To understand customer needs"],"ans":3,"expAr":"الهدف الأساسي لجمع المتطلبات (Elicitation) هو فهم احتياجات العميل."},{"sec":"mid25","src":"Midterm 25-26 (Exam 3) • Q19","q":"At what stage is the software product delivered to clients for Acceptance Testing?","opts":["Integration Phase","Implementation Phase","Maintenance Phase","Requirements Phase"],"ans":0,"expAr":"بعد Product Testing في مرحلة Integration، يُسلَّم المنتج للعميل لإجراء Acceptance Testing."},{"sec":"mid25","src":"Midterm 25-26 (Exam 3) • Q20","q":"In the context of software, what does \"Error\" refer to?","opts":["An error that occurs in the system","A manifestation of an error in software","A successful deployment","A human action producing an incorrect result"],"ans":3,"expAr":"الـ Error (Mistake) هو فعل بشري ينتج عنه نتيجة خاطئة."},{"sec":"n12","src":"Exam 1 (N) 24-25 • Q8","q":"______ is responsible for the Acceptance Testing.","opts":["Customer","Designer","Software tester","Developer"],"ans":0,"expAr":"العميل (Customer) هو المسؤول عن اختبار القبول (Acceptance Testing)."},{"sec":"n12","src":"Exam 1 (N) 24-25 • Q18","q":"[Online Food Ordering Case Study] Which of the following is a primary actor in the Online Food Ordering System?","opts":["Kitchen Staff","Customer","Database","Menu"],"ans":1,"expAr":"العميل (Customer) هو الـ Primary Actor الذي يبدأ التفاعل لتصفح القائمة وطلب الطعام."},{"sec":"n12","src":"Exam 1 (N) 24-25 • Q20","q":"What is the purpose of a use case diagram?","opts":["To define class behavior","To show object attributes","To describe system functionality from the user's perspective","To display database relationships"],"ans":2,"expAr":"الهدف من الـ Use Case Diagram وصف وظائف النظام من منظور المستخدم."},{"sec":"n12","src":"Exam 1 (N) 24-25 • Q21","q":"[Online Food Ordering] Which use case is the delivery staff likely to interact with?","opts":["Make Payment","View Assigned Orders","View Customer Feedback","Add New Menu Item"],"ans":1,"expAr":"حسب نص الحالة: Delivery personnel should be able to see assigned deliveries and update delivery statuses."},{"sec":"n12","src":"Exam 1 (N) 24-25 • Q22","q":"[Online Food Ordering] Which actor in the system can perform the \"Manage Menu\" use case?","opts":["Customer","Delivery Staff","Admin","Guest User"],"ans":2,"expAr":"حسب نص الحالة: Admin staff should be able to manage menu items and update prices."},{"sec":"n12","src":"Exam 1 (N) 24-25 • Q25","q":"[Online Food Ordering] Which of the following is NOT a valid use case for a food ordering system?","opts":["Pay Utility Bills","Provide Feedback","Track Order","Register"],"ans":0,"expAr":"دفع فواتير المرافق (Pay Utility Bills) خارج نطاق نظام طلب الطعام."},{"sec":"n12","src":"Exam 2 (N) 24-25 • Q4","q":"______ is a discipline that is concerned with all aspects of software production from the early stages of system specification through to maintaining the system after it has gone into use.","opts":["Computer science","Software Engineering","Computer Engineering","None of these"],"ans":1,"expAr":"ده تعريف هندسة البرمجيات (Software Engineering) الشامل لدورة حياة الإنتاج والصيانة."},{"sec":"n12","src":"Exam 2 (N) 24-25 • Q7","q":"Software is defined as ______.","opts":["set of programs, documentation & configuration of data","set of programs","documentation and configuration of data","None of the mentioned"],"ans":0,"expAr":"المنتج البرمجي يتكون من البرامج + هياكل/إعدادات البيانات + الوثائق (Programs + Data structures + Documents)."},{"sec":"n12","src":"Exam 2 (N) 24-25 • Q9","q":"True or False: Software specifications is where the functionality of the software and constraints on its operation must be defined.","opts":["True","False"],"ans":0,"expAr":"صحيح! وثيقة الـ Specification تصف وظائف المنتج والقيود (constraints) بدقة."},{"sec":"n12","src":"Exam 2 (N) 24-25 • Q10","q":"True or False: Is \"The sales manager approves all customer orders.\" a Business rule?","opts":["True","False"],"ans":0,"expAr":"صحيح حسب محاضرة 5 (Slide 3–4): القاعدة التي تقيد من يملك صلاحية اعتماد الطلبات هي Business Rule (قيد على طريقة تشغيل الشغل)."},{"sec":"n12","src":"Exam 2 (N) 24-25 • Q20","q":"[Car Rental Case Study] Which of the following actors would most likely be included in the Use Case Diagram for a Car Rental System?","opts":["Traffic Police","Customer","Vehicle Manufacturer","Insurance Company"],"ans":1,"expAr":"العميل (Customer) هو الـ Actor الأساسي الذي يتفاعل مع نظام تأجير السيارات."},{"sec":"n12","src":"Exam 2 (N) 24-25 • Q21","q":"[Car Rental Case Study] In the Car Rental System, which of the following is a valid use case?","opts":["Register Vehicle Owner","Schedule Driver License Test","Book a Vehicle","Pay Insurance Premium"],"ans":2,"expAr":"حجز سيارة (Book a Vehicle) هي الوظيفة الأساسية داخل نطاق نظام تأجير السيارات."},{"sec":"n12","src":"Exam 2 (N) 24-25 • Q22","q":"[Car Rental Case Study] What is the main goal of a Use Case Diagram in the Car Rental System?","opts":["Describe the physical layout of the rental office","Define the database schema","Show system interactions with external users","Present software installation steps"],"ans":2,"expAr":"الهدف عرض تفاعلات النظام مع المستخدمين الخارجيين (Actors)."},{"sec":"n12","src":"Exam 2 (N) 24-25 • Q30","q":"In UML Use Case Diagrams, what does a system boundary represent?","opts":["A list of all system classes","The limits of data storage","The scope of use cases for the system","The timeline of development"],"ans":2,"expAr":"الـ System Boundary يحدد نطاق النظام (scope) ويفصل الـ Use Cases الداخلية عن الـ Actors الخارجية."},{"sec":"n4","src":"Exam 4 (N) 25-26 • Q1","q":"[Online Food Delivery Case Study] What is the main goal of the Customer actor in the system?","opts":["To manage restaurant registration","To monitor all system activities","To browse menus and place orders","To deliver orders to customers"],"ans":2,"expAr":"هدف العميل في النظام هو تصفح القوائم وعمل الطلبات (browse menus and place orders)."},{"sec":"n4","src":"Exam 4 (N) 25-26 • Q2","q":"[Online Food Delivery] Which use case is directly associated with the Delivery Personnel actor?","opts":["Browse Menu","Update Delivery Status","Provide Feedback","Manage Restaurant Account"],"ans":1,"expAr":"مندوب التوصيل (Delivery Personnel) مسؤول عن تحديث حالة التوصيل (Update Delivery Status)."},{"sec":"n4","src":"Exam 4 (N) 25-26 • Q3","q":"[Online Food Delivery] What is the role of the Platform Administrator in the system?","opts":["Placing and paying for orders","Managing delivery assignments","Monitoring activities and deactivating accounts","Preparing food orders"],"ans":2,"expAr":"حسب النص: Platform administrator monitors user activities and has authority to deactivate accounts."},{"sec":"n4","src":"Exam 4 (N) 25-26 • Q4","q":"The relationship between Customer and Place Order use case is best represented as:","opts":["Generalization","Include","Association","Extend"],"ans":2,"expAr":"العلاقة المباشرة بين Actor و Use Case هي Association (خط متصل)."},{"sec":"n4","src":"Exam 4 (N) 25-26 • Q15","q":"[Online Food Delivery Activity Diagram] The decision point in the activity diagram might occur when:","opts":["The restaurant accepts or rejects the order","The customer logs out","The administrator reviews feedback","The payment is already completed"],"ans":0,"expAr":"نقطة القرار (Decision node) تظهر عندما يكون هناك مساران بديلان مثل قبول أو رفض المطعم للطلب."},{"sec":"n4","src":"Exam 4 (N) 25-26 • Q16","q":"[Online Food Delivery Activity Diagram] Which activity occurs after the restaurant prepares the food?","opts":["Delivery personnel is assigned","Order is confirmed","Delivery personnel picks up the order","Invoice is generated"],"ans":2,"expAr":"بعد ما المطعم يجهّز الطعام، يقوم مندوب التوصيل باستلام الطلب (picks up the order) لتوصيله."},{"sec":"n4","src":"Exam 4 (N) 25-26 • Q17","q":"[Online Food Delivery] Which swimlane is responsible for the \"Update Delivery Status\" activity?","opts":["Customer","Restaurant","Delivery Personnel","Administrator"],"ans":2,"expAr":"الـ Swimlane يحدد المسؤول عن النشاط، وهنا المسؤول عن تحديث حالة التوصيل هو Delivery Personnel."},{"sec":"n4","src":"Exam 4 (N) 25-26 • Q18","q":"[Online Food Delivery] The end node of the order workflow occurs when:","opts":["Restaurant updates order status","Customer receives delivery and provides feedback","Delivery person is assigned","Invoice is generated"],"ans":1,"expAr":"تنتهي دورة الطلب (End node) بعد استلام العميل للطلب وتقديم التقييم (feedback)."},{"sec":"n4","src":"Exam 4 (N) 25-26 • Q25","q":"What is a software process?","opts":["A set of activities that leads to the production of a software product","The physical equipment used to develop software","The documentation produced during software development","The programming languages used to write software"],"ans":0,"expAr":"الـ Software Process هي مجموعة الأنشطة والخطوات التي تؤدي لإنتاج منتج برمجي."},{"sec":"n4","src":"Exam 4 (N) 25-26 • Q27","q":"SDLC stands for:","opts":["Software Development Life Cycle","System Development Life Cycle","Software Design Life Cycle","System Design Life Cycle"],"ans":0,"expAr":"SDLC = Software Development Life Cycle."},{"sec":"n5","src":"Exam 5 Final (N) • Q1","q":"Which of the following is NOT a software engineering activity?","opts":["Hardware fabrication","Requirements analysis","Software design","Testing and maintenance"],"ans":0,"expAr":"تصنيع الهاردوير (Hardware fabrication) ليس من أنشطة هندسة البرمجيات."},{"sec":"n5","src":"Exam 5 Final (N) • Q4","q":"Software maintainability measures:","opts":["Execution speed","Network bandwidth usage","Security level","Ease of making changes to software"],"ans":3,"expAr":"قابلية الصيانة (Maintainability) تقيس سهولة إجراء التعديلات على البرنامج."},{"sec":"n5","src":"Exam 5 Final (N) • Q5","q":"Which type of testing checks whether the whole system works as intended?","opts":["System Testing","Integration Testing","Unit Testing","Regression Testing"],"ans":0,"expAr":"System Testing (Product Testing) يختبر النظام ككل."},{"sec":"n5","src":"Exam 5 Final (N) • Q6","q":"UML stands for:","opts":["Unified Modeling Language","Universal Model Logic","User Management Layer","None"],"ans":0,"expAr":"UML = Unified Modeling Language (لغة النمذجة الموحدة المستخدمة في Activity & Use-Case Diagrams)."},{"sec":"n5","src":"Exam 5 Final (N) • Q8","q":"Which document describes WHAT the software should do, not HOW it should do it?","opts":["Design Document","Requirements Specification (SRS)","Test Plan","User Manual"],"ans":1,"expAr":"مرحلة الـ Specification توضّح WHAT، بينما الـ Design يوضّح HOW."},{"sec":"n5","src":"Exam 5 Final (N) • Q9","q":"Which testing is performed by end-users to ensure the system meets their requirements?","opts":["Regression Testing","Unit Testing","Acceptance Testing","Stress Testing"],"ans":2,"expAr":"اختبار القبول (Acceptance Testing) يقوم به العميل/المستخدم النهائي."},{"sec":"n5","src":"Exam 5 Final (N) • Q10","q":"The primary purpose of integration testing is to:","opts":["Validate individual units","Evaluate performance","Verify module interactions","Test user interfaces"],"ans":2,"expAr":"اختبار التكامل (Integration Testing) يختبر واجهات وتفاعل الوحدات مع بعضها (module interfaces / interactions)."}].map((q, i) => ({ ...q, id: i + 1 }));
+const ESSAYS = [{"id":"PE1","src":"Final 2025-2026 (د. شريف مصطفى) • Essay Q1 (8 Marks)","qEn":"Describe the seven phases of the Software Process.","qAr":"اشرح المراحل السبعة لعملية تطوير البرمجيات (Software Process) — مع الإشارة للأنشطة المستمرة.","ansHtml":"\n      <ol>\n        <li><strong>Requirements Analysis Phase:</strong> Understand what the customer wants (Elicitation, Capturing Data/Functionality/Quality Attributes, Validation via Rapid Prototyping → Deliverable: <em>Requirements Document</em>).</li>\n        <li><strong>Specification Phase (<em>What?</em>):</strong> Precisely describe product functionality, constraints, inputs, and outputs; must NOT be ambiguous, incomplete, or contradictory; followed by planning (cost, schedule, milestones, deliverables) and SQA review.</li>\n        <li><strong>Design Phase (<em>How?</em>):</strong> Divided into <em>High-level (Architectural) Design</em> (system structure, module interfaces, Component/Deployment diagrams) and <em>Detailed Design</em> (module responsibilities, pre/post conditions, invariants, data structures &amp; algorithms).</li>\n        <li><strong>Implementation Phase:</strong> Translate detailed design into commented source code; includes code review, programmer informal testing (<em>desk checking</em>), and SQA testing.</li>\n        <li><strong>Integration Phase (in parallel with Implementation):</strong> Integrate modules and test interfaces (Integration Testing), SQA Product Testing (<em>Correctness</em> &amp; <em>Robustness</em>), <em>Alpha/Beta</em> versions, Client <em>Acceptance Testing</em>, and user/operator/database manuals.</li>\n        <li><strong>Maintenance Phase (~67% of total cost):</strong> Any change after client acceptance — 4 types: <em>Adaptive, Perfective, Corrective, Preventive</em> — accompanied by <em>Regression Testing</em> and updated change records.</li>\n        <li><strong>Retirement Phase:</strong> Software becomes un-maintainable (drastic design change, totally new HW/OS, missing/inaccurate docs) → cheaper to rewrite from scratch.</li>\n      </ol>\n      <p><strong>Note:</strong> <strong>Testing</strong> and <strong>Documentation</strong> take place throughout ALL seven phases.</p>"},{"id":"PE2","src":"Final 2025-2026 (د. شريف مصطفى) • Essay Q2 (7 Marks)","qEn":"Explain the difference between High-level Design and Detailed Design.","qAr":"اشرح الفرق بين التصميم عالي المستوى (High-level Design) والتصميم التفصيلي (Detailed Design).","ansHtml":"\n      <table class=\"ans-tbl\">\n        <tr><th>Feature</th><th>High-level (Architectural) Design</th><th>Low-level (Detailed) Design</th></tr>\n        <tr><td><strong>Focus</strong></td><td>Overall structure of the software system (big picture).</td><td>Internal logic and exact details of each individual module.</td></tr>\n        <tr><td><strong>Representations</strong></td><td>Graphical architecture (e.g., Component Diagram, Deployment Diagram).</td><td>Pre-conditions, post-conditions, and module-wide invariants.</td></tr>\n        <tr><td><strong>Interfaces &amp; Algorithms</strong></td><td>Defines module interfaces (input/output data types), notes on possible algorithms/data structures, and NFRs impacting modules.</td><td>Specifies exact module responsibilities, constraints on interface use, and internal data structures &amp; algorithms.</td></tr>\n        <tr><td><strong>SQA Review</strong></td><td colspan=\"2\">SQA checks both for logic faults, interface faults, lack of exception handling, nonconformance to specification, and traceability back to the Specification document.</td></tr>\n      </table>"},{"id":"PE3","src":"Exam 5 Final (N) 25-26 • Q2 Case Study (Parts A, B, D — Lec 5 Practice)","qEn":"[CASE STUDY] Courseware Management System: Course Administrators manage courses/topics, assign tutors, define schedules, and publish the annual Course Calendar. Students can create accounts, log in, browse the Course Calendar, view course/tutor details, and register for courses. When a student registers, the system verifies authentication, checks course availability, ensures registration is open, and checks for schedule conflicts before confirming registration and sending a confirmation message. → (A) Draw Use Case Diagram, (B) Draw Activity Diagram for registration, (D) Write Success & Failure Scenarios.","qAr":"[حالة عملية من امتحان 5 — تدريب ممتاز على Lec 5] نظام إدارة الدورات (Courseware Management System): ارسم (A) Use Case Diagram، و (B) Activity Diagram لعملية التسجيل، و (D) اكتب Success Scenario و Failure Scenarios.","ansHtml":"\n      <h4>(A) Use Case Diagram (with System Boundary)</h4>\n      <div class=\"svg-box\"><svg viewBox=\"0 0 650 310\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect x=\"155\" y=\"16\" width=\"340\" height=\"278\" rx=\"4\" fill=\"#f7fbff\" stroke=\"#0f2a47\" stroke-width=\"2\"/>\n  <text x=\"325\" y=\"36\" text-anchor=\"middle\" font-family=\"Segoe UI, Arial\" font-size=\"11.5\" font-weight=\"700\" fill=\"#0f2a47\">Courseware Management System</text>\n  <!-- Admin Actor (Left) -->\n  <circle cx=\"62\" cy=\"86\" r=\"10\" fill=\"#fff\" stroke=\"#0f2a47\" stroke-width=\"1.8\"/>\n  <line x1=\"62\" y1=\"96\" x2=\"62\" y2=\"124\" stroke=\"#0f2a47\" stroke-width=\"1.8\"/>\n  <line x1=\"46\" y1=\"106\" x2=\"78\" y2=\"106\" stroke=\"#0f2a47\" stroke-width=\"1.8\"/>\n  <line x1=\"62\" y1=\"124\" x2=\"49\" y2=\"142\" stroke=\"#0f2a47\" stroke-width=\"1.8\"/>\n  <line x1=\"62\" y1=\"124\" x2=\"75\" y2=\"142\" stroke=\"#0f2a47\" stroke-width=\"1.8\"/>\n  <text x=\"62\" y=\"158\" text-anchor=\"middle\" font-family=\"Segoe UI, Arial\" font-size=\"10.5\" font-weight=\"700\" fill=\"#0f2a47\">Course</text>\n  <text x=\"62\" y=\"171\" text-anchor=\"middle\" font-family=\"Segoe UI, Arial\" font-size=\"10.5\" font-weight=\"700\" fill=\"#0f2a47\">Administrator</text>\n  <!-- Student Actor (Right) -->\n  <circle cx=\"585\" cy=\"140\" r=\"10\" fill=\"#fff\" stroke=\"#2d6a9f\" stroke-width=\"1.8\"/>\n  <line x1=\"585\" y1=\"150\" x2=\"585\" y2=\"178\" stroke=\"#2d6a9f\" stroke-width=\"1.8\"/>\n  <line x1=\"569\" y1=\"160\" x2=\"601\" y2=\"160\" stroke=\"#2d6a9f\" stroke-width=\"1.8\"/>\n  <line x1=\"585\" y1=\"178\" x2=\"572\" y2=\"196\" stroke=\"#2d6a9f\" stroke-width=\"1.8\"/>\n  <line x1=\"585\" y1=\"178\" x2=\"598\" y2=\"196\" stroke=\"#2d6a9f\" stroke-width=\"1.8\"/>\n  <text x=\"585\" y=\"212\" text-anchor=\"middle\" font-family=\"Segoe UI, Arial\" font-size=\"11\" font-weight=\"700\" fill=\"#2d6a9f\">Student</text>\n  <!-- Associations -->\n  <line x1=\"82\" y1=\"105\" x2=\"225\" y2=\"66\" stroke=\"#0f2a47\" stroke-width=\"1.4\"/>\n  <line x1=\"82\" y1=\"112\" x2=\"225\" y2=\"110\" stroke=\"#0f2a47\" stroke-width=\"1.4\"/>\n  <line x1=\"82\" y1=\"119\" x2=\"225\" y2=\"154\" stroke=\"#0f2a47\" stroke-width=\"1.4\"/>\n  <line x1=\"566\" y1=\"155\" x2=\"425\" y2=\"154\" stroke=\"#2d6a9f\" stroke-width=\"1.4\"/>\n  <line x1=\"566\" y1=\"164\" x2=\"425\" y2=\"198\" stroke=\"#2d6a9f\" stroke-width=\"1.4\"/>\n  <line x1=\"566\" y1=\"173\" x2=\"425\" y2=\"242\" stroke=\"#2d6a9f\" stroke-width=\"1.4\"/>\n  <line x1=\"566\" y1=\"181\" x2=\"425\" y2=\"274\" stroke=\"#2d6a9f\" stroke-width=\"1.4\"/>\n  <!-- Use Cases -->\n  <ellipse cx=\"325\" cy=\"66\" rx=\"102\" ry=\"17\" fill=\"#e7f0f8\" stroke=\"#2d6a9f\" stroke-width=\"1.5\"/>\n  <text x=\"325\" y=\"70\" text-anchor=\"middle\" font-family=\"Segoe UI, Arial\" font-size=\"10\" font-weight=\"600\" fill=\"#0f2a47\">Manage Courses &amp; Topics</text>\n  <ellipse cx=\"325\" cy=\"110\" rx=\"102\" ry=\"17\" fill=\"#e7f0f8\" stroke=\"#2d6a9f\" stroke-width=\"1.5\"/>\n  <text x=\"325\" y=\"114\" text-anchor=\"middle\" font-family=\"Segoe UI, Arial\" font-size=\"10\" font-weight=\"600\" fill=\"#0f2a47\">Assign Tutors &amp; Schedules</text>\n  <ellipse cx=\"325\" cy=\"154\" rx=\"102\" ry=\"17\" fill=\"#fcf1d8\" stroke=\"#b9790c\" stroke-width=\"1.5\"/>\n  <text x=\"325\" y=\"158\" text-anchor=\"middle\" font-family=\"Segoe UI, Arial\" font-size=\"10\" font-weight=\"600\" fill=\"#0f2a47\">Publish / View Course Calendar</text>\n  <ellipse cx=\"325\" cy=\"198\" rx=\"102\" ry=\"17\" fill=\"#e4f3ee\" stroke=\"#2c7a68\" stroke-width=\"1.5\"/>\n  <text x=\"325\" y=\"202\" text-anchor=\"middle\" font-family=\"Segoe UI, Arial\" font-size=\"10\" font-weight=\"600\" fill=\"#0f2a47\">Create Account / Log In</text>\n  <ellipse cx=\"325\" cy=\"240\" rx=\"102\" ry=\"17\" fill=\"#e4f3ee\" stroke=\"#2c7a68\" stroke-width=\"1.5\"/>\n  <text x=\"325\" y=\"244\" text-anchor=\"middle\" font-family=\"Segoe UI, Arial\" font-size=\"10\" font-weight=\"600\" fill=\"#0f2a47\">View Course &amp; Tutor Details</text>\n  <ellipse cx=\"325\" cy=\"275\" rx=\"102\" ry=\"15\" fill=\"#fbe6e0\" stroke=\"#d9482b\" stroke-width=\"1.5\"/>\n  <text x=\"325\" y=\"279\" text-anchor=\"middle\" font-family=\"Segoe UI, Arial\" font-size=\"10\" font-weight=\"700\" fill=\"#0f2a47\">Register for Course</text>\n</svg></div>\n      <h4>(B) Activity Diagram — Student Course Registration</h4>\n      <div class=\"svg-box\"><svg viewBox=\"0 0 650 320\" xmlns=\"http://www.w3.org/2000/svg\">\n  <defs>\n    <marker id=\"arw\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n      <path d=\"M0 1 L9 5 L0 9 L2 5 z\" fill=\"#0f2a47\"/>\n    </marker>\n  </defs>\n  <!-- Start -> Verify Auth -->\n  <circle cx=\"52\" cy=\"48\" r=\"8\" fill=\"#0f2a47\"/>\n  <line x1=\"60\" y1=\"48\" x2=\"94\" y2=\"48\" stroke=\"#0f2a47\" stroke-width=\"1.5\" marker-end=\"url(#arw)\"/>\n  <rect x=\"96\" y=\"30\" width=\"128\" height=\"36\" rx=\"15\" fill=\"#e7f0f8\" stroke=\"#2d6a9f\" stroke-width=\"1.5\"/>\n  <text x=\"160\" y=\"52\" text-anchor=\"middle\" font-family=\"Segoe UI\" font-size=\"10\" font-weight=\"600\" fill=\"#0f2a47\">Verify Authentication</text>\n  <line x1=\"224\" y1=\"48\" x2=\"256\" y2=\"48\" stroke=\"#0f2a47\" stroke-width=\"1.5\" marker-end=\"url(#arw)\"/>\n  <!-- Decision 1: Auth -->\n  <polygon points=\"274,34 292,48 274,62 256,48\" fill=\"#fcf1d8\" stroke=\"#b9790c\" stroke-width=\"1.5\"/>\n  <line x1=\"292\" y1=\"48\" x2=\"356\" y2=\"48\" stroke=\"#0f2a47\" stroke-width=\"1.5\" marker-end=\"url(#arw)\"/>\n  <text x=\"323\" y=\"41\" text-anchor=\"middle\" font-family=\"Consolas\" font-size=\"9\" font-weight=\"700\" fill=\"#2c7a68\">[valid]</text>\n  <!-- Check Availability -->\n  <rect x=\"358\" y=\"30\" width=\"134\" height=\"36\" rx=\"15\" fill=\"#e7f0f8\" stroke=\"#2d6a9f\" stroke-width=\"1.5\"/>\n  <text x=\"425\" y=\"52\" text-anchor=\"middle\" font-family=\"Segoe UI\" font-size=\"10\" font-weight=\"600\" fill=\"#0f2a47\">Check Availability &amp; Open</text>\n  <line x1=\"492\" y1=\"48\" x2=\"528\" y2=\"48\" stroke=\"#0f2a47\" stroke-width=\"1.5\" marker-end=\"url(#arw)\"/>\n  <!-- Decision 2: Available & Open -->\n  <polygon points=\"546,34 564,48 546,62 528,48\" fill=\"#fcf1d8\" stroke=\"#b9790c\" stroke-width=\"1.5\"/>\n  <line x1=\"546\" y1=\"62\" x2=\"546\" y2=\"112\" stroke=\"#0f2a47\" stroke-width=\"1.5\" marker-end=\"url(#arw)\"/>\n  <text x=\"586\" y=\"92\" text-anchor=\"middle\" font-family=\"Consolas\" font-size=\"9\" font-weight=\"700\" fill=\"#2c7a68\">[available &amp; open]</text>\n  <!-- Check Conflicts -->\n  <rect x=\"476\" y=\"114\" width=\"140\" height=\"36\" rx=\"15\" fill=\"#e7f0f8\" stroke=\"#2d6a9f\" stroke-width=\"1.5\"/>\n  <text x=\"546\" y=\"136\" text-anchor=\"middle\" font-family=\"Segoe UI\" font-size=\"10\" font-weight=\"600\" fill=\"#0f2a47\">Check Schedule Conflicts</text>\n  <line x1=\"476\" y1=\"132\" x2=\"424\" y2=\"132\" stroke=\"#0f2a47\" stroke-width=\"1.5\" marker-end=\"url(#arw)\"/>\n  <!-- Decision 3: No Conflicts -->\n  <polygon points=\"406,118 424,132 406,146 388,132\" fill=\"#fcf1d8\" stroke=\"#b9790c\" stroke-width=\"1.5\"/>\n  <line x1=\"406\" y1=\"146\" x2=\"406\" y2=\"200\" stroke=\"#0f2a47\" stroke-width=\"1.5\" marker-end=\"url(#arw)\"/>\n  <text x=\"448\" y=\"176\" text-anchor=\"middle\" font-family=\"Consolas\" font-size=\"9\" font-weight=\"700\" fill=\"#2c7a68\">[no conflict]</text>\n  <!-- Confirm Registration -> Send Confirmation -> End -->\n  <rect x=\"336\" y=\"202\" width=\"140\" height=\"36\" rx=\"15\" fill=\"#e4f3ee\" stroke=\"#2c7a68\" stroke-width=\"1.5\"/>\n  <text x=\"406\" y=\"224\" text-anchor=\"middle\" font-family=\"Segoe UI\" font-size=\"10\" font-weight=\"700\" fill=\"#0f2a47\">Confirm Registration</text>\n  <line x1=\"476\" y1=\"220\" x2=\"506\" y2=\"220\" stroke=\"#0f2a47\" stroke-width=\"1.5\" marker-end=\"url(#arw)\"/>\n  <rect x=\"508\" y=\"202\" width=\"128\" height=\"36\" rx=\"15\" fill=\"#e4f3ee\" stroke=\"#2c7a68\" stroke-width=\"1.5\"/>\n  <text x=\"572\" y=\"218\" text-anchor=\"middle\" font-family=\"Segoe UI\" font-size=\"9.5\" font-weight=\"600\" fill=\"#0f2a47\">Send Confirmation</text>\n  <text x=\"572\" y=\"231\" text-anchor=\"middle\" font-family=\"Segoe UI\" font-size=\"9.5\" font-weight=\"600\" fill=\"#0f2a47\">Message</text>\n  <line x1=\"572\" y1=\"238\" x2=\"572\" y2=\"274\" stroke=\"#0f2a47\" stroke-width=\"1.5\" marker-end=\"url(#arw)\"/>\n  <!-- Failure paths merge -->\n  <polyline points=\"274,62 274,220 224,220\" fill=\"none\" stroke=\"#d9482b\" stroke-width=\"1.4\" marker-end=\"url(#arw)\"/>\n  <text x=\"242\" y=\"92\" text-anchor=\"middle\" font-family=\"Consolas\" font-size=\"8.8\" font-weight=\"700\" fill=\"#d9482b\">[invalid]</text>\n  <polyline points=\"528,62 490,94 274,94\" fill=\"none\" stroke=\"#d9482b\" stroke-width=\"1.3\" stroke-dasharray=\"4,3\"/>\n  <text x=\"444\" y=\"88\" text-anchor=\"middle\" font-family=\"Consolas\" font-size=\"8.5\" font-weight=\"700\" fill=\"#d9482b\">[full / closed]</text>\n  <polyline points=\"388,132 274,132\" fill=\"none\" stroke=\"#d9482b\" stroke-width=\"1.3\" stroke-dasharray=\"4,3\"/>\n  <text x=\"330\" y=\"125\" text-anchor=\"middle\" font-family=\"Consolas\" font-size=\"8.5\" font-weight=\"700\" fill=\"#d9482b\">[conflict]</text>\n  <!-- Reject / Show Error -->\n  <rect x=\"78\" y=\"202\" width=\"144\" height=\"36\" rx=\"15\" fill=\"#fbe6e0\" stroke=\"#d9482b\" stroke-width=\"1.5\"/>\n  <text x=\"150\" y=\"224\" text-anchor=\"middle\" font-family=\"Segoe UI\" font-size=\"10\" font-weight=\"700\" fill=\"#0f2a47\">Reject &amp; Show Reason</text>\n  <polyline points=\"150,238 150,286 558,286\" fill=\"none\" stroke=\"#0f2a47\" stroke-width=\"1.5\" marker-end=\"url(#arw)\"/>\n  <!-- End node -->\n  <circle cx=\"572\" cy=\"286\" r=\"11\" fill=\"#fff\" stroke=\"#0f2a47\" stroke-width=\"1.8\"/>\n  <circle cx=\"572\" cy=\"286\" r=\"6.5\" fill=\"#0f2a47\"/>\n</svg></div>\n      <h4>(D) Scenarios for Course Registration</h4>\n      <ul>\n        <li><strong>Success Scenario:</strong> An authenticated student selects an open course with available seats and no schedule conflict with their registered courses → System confirms registration and sends a confirmation message.</li>\n        <li><strong>Failure Scenarios (Exceptions):</strong>\n          (1) Student fails authentication (invalid login) → access denied.\n          (2) Course is full or registration status is closed → system rejects registration and displays reason.\n          (3) Schedule conflict with an already registered course → system rejects registration and notifies student of the conflict.\n        </li>\n      </ul>"}];
+
+let curSec = 'all';
+let mode = 'practice';
+let graded = false;
+let answers = {};
+let flagged = new Set();
+
+function switchView(v) {
+  document.getElementById('view-mcq').classList.toggle('hidden', v !== 'mcq');
+  document.getElementById('view-essay').classList.toggle('hidden', v !== 'essay');
+  document.getElementById('tab-mcq').classList.toggle('active', v === 'mcq');
+  document.getElementById('tab-essay').classList.toggle('active', v === 'essay');
+}
+
+function setSec(s, btn) {
+  curSec = s;
+  document.querySelectorAll('#sec-filters .chip').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  renderMcqs();
+}
+
+function setMode(m) {
+  mode = m;
+  graded = false;
+  document.getElementById('mode-practice').className = m === 'practice' ? 'chip coral-active' : 'chip';
+  document.getElementById('mode-exam').className = m === 'exam' ? 'chip coral-active' : 'chip';
+  document.getElementById('exam-submit-wrap').classList.toggle('hidden', m !== 'exam');
+  document.getElementById('score-banner').classList.remove('show');
+  renderMcqs();
+}
+
+function resetAll() {
+  answers = {};
+  graded = false;
+  document.getElementById('score-banner').classList.remove('show');
+  renderMcqs();
+}
+
+function toggleFlag(id) {
+  if (flagged.has(id)) flagged.delete(id); else flagged.add(id);
+  renderMcqs();
+}
+
+function choose(id, idx) {
+  if (mode === 'practice' && answers[id] !== undefined) return;
+  if (mode === 'exam' && graded) return;
+  answers[id] = idx;
+  renderMcqs();
+}
+
+function gradeExam() {
+  graded = true;
+  let totalOk = 0;
+  const rows = SECTIONS.map(s => {
+    const qs = MCQS.filter(q => q.sec === s.id);
+    const ok = qs.filter(q => answers[q.id] === q.ans).length;
+    totalOk += ok;
+    return `<span style="margin-right:14px;">${s.short}: <strong>${ok}/${qs.length}</strong></span>`;
+  }).join('');
+  const pct = Math.round((totalOk / MCQS.length) * 100);
+  const b = document.getElementById('score-banner');
+  b.innerHTML = `<div style="font-size:17px;font-weight:700;margin-bottom:6px;">Final Score: ${totalOk} / ${MCQS.length} (${pct}%)</div><div style="font-size:12.5px;color:#cde0f4;">${rows}</div>`;
+  b.classList.add('show');
+  renderMcqs();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function updateStats() {
+  let ansCount = 0, ok = 0, bad = 0;
+  MCQS.forEach(q => {
+    if (answers[q.id] !== undefined) {
+      ansCount++;
+      if (mode === 'practice' || graded) {
+        if (answers[q.id] === q.ans) ok++; else bad++;
+      }
+    }
+  });
+  document.getElementById('st-ans').textContent = 'Answered: ' + ansCount + ' / ' + MCQS.length;
+  document.getElementById('st-ok').textContent = 'Correct: ' + ok;
+  document.getElementById('st-bad').textContent = 'Wrong: ' + bad;
+  document.getElementById('prog-bar').style.width = Math.round((ansCount / MCQS.length) * 100) + '%';
+}
+
+function renderMcqs() {
+  updateStats();
+  const query = (document.getElementById('mcq-search').value || '').toLowerCase();
+  const filtered = MCQS.filter(q => {
+    if (curSec === 'wrong' && !(answers[q.id] !== undefined && answers[q.id] !== q.ans)) return false;
+    if (curSec === 'flagged' && !flagged.has(q.id)) return false;
+    if (!['all','wrong','flagged'].includes(curSec) && q.sec !== curSec) return false;
+    if (query && !(q.q.toLowerCase().includes(query) || q.src.toLowerCase().includes(query))) return false;
+    return true;
+  });
+
+  const cont = document.getElementById('mcq-container');
+  if (!filtered.length) {
+    cont.innerHTML = '<div class="q-card" style="text-align:center;color:var(--muted);">No questions match this filter.</div>';
+    return;
+  }
+
+  const letters = ['A', 'B', 'C', 'D'];
+  let html = '';
+  let lastSec = null;
+  filtered.forEach(q => {
+    if (q.sec !== lastSec) {
+      const sObj = SECTIONS.find(s => s.id === q.sec);
+      html += `<div class="sec-divider"><span class="s-title">${sObj.label}</span><span class="s-badge">${sObj.badge}</span></div>`;
+      lastSec = q.sec;
+    }
+    const chosen = answers[q.id];
+    const reveal = (mode === 'practice' && chosen !== undefined) || (mode === 'exam' && graded);
+    const isOk = chosen === q.ans;
+    const optsHtml = q.opts.map((o, idx) => {
+      let cls = 'opt-btn';
+      if (reveal) {
+        if (idx === q.ans) cls += ' correct';
+        else if (idx === chosen) cls += ' wrong';
+      } else if (idx === chosen) cls += ' selected';
+      return `<button class="${cls}" onclick="choose(${q.id}, ${idx})" ${reveal ? 'disabled' : ''}>
+        <span class="opt-key">${letters[idx]}</span><span>${o}</span>
+      </button>`;
+    }).join('');
+
+    html += `<div class="q-card">
+      <div class="q-meta">
+        <span class="q-badge">#${q.id} · ${q.src}</span>
+        <button class="flag-btn ${flagged.has(q.id) ? 'flagged' : ''}" onclick="toggleFlag(${q.id})">${flagged.has(q.id) ? '★ Flagged' : '☆ Flag'}</button>
+      </div>
+      <div class="q-text">${q.q}</div>
+      <div class="opts">${optsHtml}</div>
+      <div class="exp-box ar ${reveal ? 'show' : ''} ${reveal && !isOk ? 'wrong-exp' : ''}">
+        <strong>${isOk ? '✓ إجابة صحيحة:' : '✗ الإجابة الصحيحة (' + letters[q.ans] + '):'}</strong> ${q.expAr}
+      </div>
+    </div>`;
+  });
+  cont.innerHTML = html;
+}
+
+function toggleEssay(id) {
+  const el = document.getElementById('eans-' + id);
+  const btn = document.getElementById('ebtn-' + id);
+  const open = el.classList.toggle('open');
+  btn.textContent = open ? 'Hide Model Answer ▲' : 'Show Model Answer ▼';
+}
+
+function renderEssays() {
+  document.getElementById('essay-container').innerHTML = ESSAYS.map(e => `
+    <div class="q-card">
+      <div class="q-meta"><span class="q-badge" style="background:var(--navy);color:#fff;">${e.src}</span></div>
+      <div class="q-text">${e.qEn}</div>
+      <div class="ar" style="font-size:13.2px;color:var(--muted);margin-bottom:6px;">${e.qAr}</div>
+      <button class="ans-toggle" id="ebtn-${e.id}" onclick="toggleEssay('${e.id}')">Show Model Answer ▼</button>
+      <div class="essay-ans" id="eans-${e.id}">${e.ansHtml}</div>
+    </div>`).join('');
+}
+
+renderMcqs();
+renderEssays();
+</script>
+</body>
+</html>
